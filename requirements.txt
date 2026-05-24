@@ -1,0 +1,8 @@
+langchain 
+ipykernel
+langchain-community 
+python-dotenv
+faiss-cpu
+langchain-groq
+pypdf
+langchain-ollama

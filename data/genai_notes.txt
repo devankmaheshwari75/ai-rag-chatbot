@@ -1,0 +1,400 @@
+
+
+1. What is Generative AI?
+
+Generative AI is a branch of artificial intelligence that creates new content such as text, images, code, audio, video, and summaries. It learns patterns from large amounts of data and uses those patterns to generate useful outputs.
+
+Examples of Generative AI:
+- ChatGPT can generate answers, explanations, emails, and code.
+- Image generation models can create images from text prompts.
+- Code generation tools can help write and debug programs.
+- Audio models can generate speech or music.
+
+Generative AI does not simply copy information. It predicts the most likely next words, pixels, tokens, or outputs based on the input and its training.
+
+
+2. What is a Large Language Model?
+
+A Large Language Model, also called an LLM, is a machine learning model trained on huge amounts of text data. It understands and generates human-like language.
+
+Examples of LLMs:
+- GPT models
+- Llama models
+- Mistral models
+- Claude models
+- Gemini models
+
+LLMs work with tokens. A token can be a word, part of a word, punctuation mark, or symbol. For example, the sentence "Generative AI is powerful" may be broken into multiple tokens.
+
+
+3. What is Prompt Engineering?
+
+Prompt engineering means writing clear instructions for an AI model so that it gives better answers.
+
+A good prompt usually contains:
+- Task: What you want the model to do
+- Context: Background information
+- Format: How the answer should be structured
+- Constraints: Any rules the model should follow
+
+Example prompt:
+Explain vector databases in simple language with one real-world example and one GenAI use case.
+
+
+4. What are Embeddings?
+
+Embeddings are numerical representations of text, images, or other data. They convert meaning into vectors.
+
+For example:
+- "car" and "vehicle" will have similar embeddings.
+- "car" and "banana" will have very different embeddings.
+
+Embeddings help computers understand semantic similarity. They are very useful in search, recommendation systems, clustering, and Retrieval-Augmented Generation.
+
+
+5. What is a Vector?
+
+A vector is a list of numbers. In Generative AI, text can be converted into a vector using an embedding model.
+
+Example:
+"machine learning" -> [0.12, -0.45, 0.88, 0.31, ...]
+
+Each number captures some hidden feature of the text. Similar meanings usually have vectors close to each other in vector space.
+
+
+6. What is a Vector Database?
+
+A vector database stores embeddings and allows similarity search.
+
+Popular vector databases:
+- FAISS
+- ChromaDB
+- Pinecone
+- Weaviate
+- Milvus
+
+A vector database is used when we want to search based on meaning instead of exact keywords.
+
+Example:
+Query: "What is artificial intelligence?"
+The vector database may return documents about AI, machine learning, neural networks, and automation even if the exact words are different.
+
+
+7. What is RAG?
+
+RAG stands for Retrieval-Augmented Generation.
+
+RAG combines:
+- Retriever: Finds relevant documents from a knowledge base
+- Generator: Uses an LLM to generate an answer from those documents
+
+RAG is useful because LLMs may not know private, recent, or company-specific information. With RAG, we can provide external documents to the LLM.
+
+Basic RAG flow:
+1. Load documents
+2. Split documents into chunks
+3. Convert chunks into embeddings
+4. Store embeddings in a vector database
+5. Take user query
+6. Convert query into embedding
+7. Retrieve relevant chunks
+8. Send retrieved chunks and query to LLM
+9. Generate final answer
+
+
+8. What is Document Loading?
+
+Document loading means reading data from files, websites, PDFs, databases, or APIs.
+
+In LangChain, document loaders are used to load different types of data.
+
+Examples:
+- TextLoader loads text files
+- PyPDFLoader loads PDF files
+- CSVLoader loads CSV files
+- WebBaseLoader loads web pages
+- WikipediaLoader loads Wikipedia content
+
+After loading, data is usually converted into Document objects.
+
+
+9. What is Text Splitting?
+
+Text splitting means dividing large documents into smaller chunks.
+
+This is important because:
+- LLMs have token limits
+- Smaller chunks improve retrieval
+- Vector databases work better with focused chunks
+
+Common text splitters:
+- CharacterTextSplitter
+- RecursiveCharacterTextSplitter
+- HTMLHeaderTextSplitter
+- RecursiveJsonSplitter
+
+RecursiveCharacterTextSplitter is popular because it tries to split text intelligently using separators like paragraphs, lines, spaces, and characters.
+
+
+10. What is Chunk Size and Chunk Overlap?
+
+Chunk size controls how large each text chunk should be.
+
+Chunk overlap means some text is repeated between chunks so that context is not lost.
+
+Example:
+chunk_size = 500
+chunk_overlap = 50
+
+This means every chunk may contain around 500 characters, and 50 characters may overlap with the next chunk.
+
+Overlap helps when important information lies at the boundary between two chunks.
+
+
+11. What is a Retriever?
+
+A retriever is a component that searches and returns relevant documents for a given query.
+
+In a RAG application, the retriever finds the best chunks from the vector database.
+
+Example:
+User query: "What is RAG?"
+Retriever returns chunks that explain Retrieval-Augmented Generation.
+
+The retrieved chunks are then sent to the LLM.
+
+
+12. What is Similarity Search?
+
+Similarity search means finding documents that are closest in meaning to a query.
+
+Instead of matching exact words, similarity search compares vectors.
+
+Example:
+Query: "How do embeddings work?"
+Relevant result may contain:
+"Embeddings convert text into numerical vectors that capture semantic meaning."
+
+Even though the exact words are different, the meaning is similar.
+
+
+13. What is FAISS?
+
+FAISS stands for Facebook AI Similarity Search. It is a library used for fast similarity search over vectors.
+
+FAISS is commonly used for local vector search. It is useful for learning, testing, and building small to medium GenAI applications.
+
+FAISS can store embeddings and retrieve similar vectors efficiently.
+
+
+14. What is ChromaDB?
+
+ChromaDB is an open-source vector database commonly used with LangChain. It can store documents, embeddings, and metadata.
+
+ChromaDB is beginner-friendly and good for local RAG projects.
+
+
+15. What is LangChain?
+
+LangChain is a framework for building applications with LLMs.
+
+LangChain helps with:
+- Prompt templates
+- Document loaders
+- Text splitters
+- Embeddings
+- Vector stores
+- Retrievers
+- Chains
+- Tools
+- Agents
+
+LangChain is useful when building chatbots, RAG systems, document Q&A apps, and GenAI workflows.
+
+
+16. What is LangGraph?
+
+LangGraph is a framework used to build stateful and graph-based AI applications.
+
+It is useful when the application has multiple steps, decisions, loops, or agents.
+
+LangGraph is often used for advanced agent workflows where the model may need to think, use tools, remember state, and decide the next step.
+
+
+17. What is LangSmith?
+
+LangSmith is a platform for debugging, tracing, monitoring, and evaluating LLM applications.
+
+It helps developers see:
+- What prompt was sent
+- What response was received
+- Which documents were retrieved
+- How much time the chain took
+- Where errors happened
+
+LangSmith is useful for improving GenAI applications.
+
+
+18. What is Ollama?
+
+Ollama is a tool that allows users to run open-source LLMs locally on their computer.
+
+Popular models used with Ollama:
+- llama3
+- mistral
+- gemma
+- phi
+
+Ollama can also run embedding models such as nomic-embed-text.
+
+Using Ollama is helpful when you want to test GenAI applications locally without depending completely on cloud APIs.
+
+
+19. What is OpenAI?
+
+OpenAI provides powerful AI models through APIs. These models can be used for text generation, embeddings, reasoning, coding, and more.
+
+In LangChain, OpenAI models are often used for:
+- Chat models
+- Embedding models
+- RAG applications
+- Text summarization
+- AI assistants
+
+
+20. What is Hugging Face?
+
+Hugging Face is a platform that provides open-source models, datasets, and tools for machine learning and AI.
+
+It contains many embedding models, language models, image models, and NLP tools.
+
+Hugging Face models can be used locally or through APIs.
+
+
+21. What is a Chain in LangChain?
+
+A chain connects multiple steps together.
+
+Example:
+User question -> Prompt template -> LLM -> Output parser
+
+In RAG:
+User question -> Retriever -> Relevant documents -> Prompt -> LLM -> Final answer
+
+Chains help organize GenAI workflows.
+
+
+22. What is a Prompt Template?
+
+A prompt template is a reusable prompt structure with variables.
+
+Example:
+Template:
+Answer the question based on the context.
+
+Context:
+{context}
+
+Question:
+{question}
+
+This allows us to dynamically insert different context and questions.
+
+
+23. What is a Stuff Documents Chain?
+
+A stuff documents chain takes retrieved documents and stuffs them directly into the prompt context.
+
+It is simple and commonly used for small numbers of documents.
+
+Flow:
+Retrieved documents + user question -> prompt -> LLM -> answer
+
+It works well when the retrieved content fits inside the model's context window.
+
+
+24. What is a Retriever Chain?
+
+A retriever chain combines document retrieval and answer generation.
+
+It first retrieves relevant chunks, then sends those chunks to the LLM.
+
+This is commonly used in RAG applications.
+
+
+25. What is Metadata?
+
+Metadata is extra information stored with a document.
+
+Examples:
+- Source file name
+- Page number
+- Author
+- Date
+- URL
+- Category
+
+Metadata helps track where information came from and can improve filtering during retrieval.
+
+
+26. What is Hallucination?
+
+Hallucination happens when an AI model gives an answer that sounds correct but is actually wrong or unsupported.
+
+RAG helps reduce hallucination by giving the model trusted documents to answer from.
+
+Good prompts can also reduce hallucination by saying:
+"If the answer is not present in the context, say you don't know."
+
+
+27. What is Temperature?
+
+Temperature controls creativity in model output.
+
+Low temperature:
+- More focused
+- More deterministic
+- Better for factual answers
+
+High temperature:
+- More creative
+- More varied
+- Better for brainstorming
+
+For RAG and factual Q&A, lower temperature is usually preferred.
+
+
+28. Example GenAI Project: Document Q&A Chatbot
+
+Project idea:
+Build a chatbot that answers questions from a PDF or text file.
+
+Steps:
+1. Load the file using a document loader
+2. Split the document into chunks
+3. Convert chunks into embeddings
+4. Store embeddings in FAISS or ChromaDB
+5. Create a retriever
+6. Create a prompt template
+7. Use an LLM to answer questions
+8. Display the answer in a Streamlit frontend
+
+
+29. Example Questions to Ask This File
+
+You can ask:
+- What is Generative AI?
+- What is RAG?
+- What is the role of embeddings?
+- What is the difference between FAISS and ChromaDB?
+- Why do we split documents into chunks?
+- What is a retriever?
+- What is LangChain used for?
+- What is LangSmith?
+- How does a document Q&A chatbot work?
+
+
+30. Summary
+
+Generative AI creates new content using AI models. LLMs generate text using tokens and learned patterns. Embeddings convert text into vectors so that machines can compare meaning. Vector databases store embeddings and help retrieve relevant information. RAG combines retrieval and generation to answer questions using external documents. LangChain helps developers build GenAI applications using loaders, splitters, embeddings, vector 
+
