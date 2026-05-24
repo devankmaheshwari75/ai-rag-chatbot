@@ -714,6 +714,8 @@ python app.py
 ## Author
 
 Created as a learning project for understanding RAG, LangChain, embeddings, FAISS vector stores, and LLM-based question answering.
+Devank Maheshwari
+maheshwaridevank75@gmail.com
 
 ---
 
